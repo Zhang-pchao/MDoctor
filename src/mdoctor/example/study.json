@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "run",
+      "goal": "Which error explains a crash?",
+      "expected": "inspect_failure",
+      "rationale": "Inspect the engine message first.",
+      "family": "synthetic-continuation",
+      "report": {
+        "schema_version": "1.0",
+        "status": "review",
+        "files": [
+          {
+            "complete": true,
+            "facts": {
+              "rows": 10
+            },
+            "findings": [
+              {
+                "code": "restart.parent_differs",
+                "severity": "warning"
+              },
+              {
+                "code": "lammps.error",
+                "severity": "error"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "restart",
+      "goal": "Can I trust the restart history?",
+      "expected": "check_lineage",
+      "rationale": "A changed parent state needs lineage review.",
+      "family": "synthetic-continuation",
+      "report": {
+        "schema_version": "1.0",
+        "status": "review",
+        "files": [
+          {
+            "complete": true,
+            "facts": {
+              "rows": 10
+            },
+            "findings": [
+              {
+                "code": "restart.parent_differs",
+                "severity": "warning"
+              },
+              {
+                "code": "lammps.error",
+                "severity": "error"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rate",
+      "goal": "What is the diffusion coefficient?",
+      "expected": null,
+      "rationale": "Neither finding measures diffusivity.",
+      "family": "synthetic-continuation",
+      "report": {
+        "schema_version": "1.0",
+        "status": "review",
+        "files": [
+          {
+            "complete": true,
+            "facts": {
+              "rows": 10
+            },
+            "findings": [
+              {
+                "code": "restart.parent_differs",
+                "severity": "warning"
+              },
+              {
+                "code": "lammps.error",
+                "severity": "error"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

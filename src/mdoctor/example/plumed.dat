@@ -1,0 +1,5 @@
+# Synthetic diagnostic fixture. This is an input excerpt.
+RESTART
+d: DISTANCE ATOMS=1,2
+bias: OPES_METAD ARG=d PACE=100 TEMP=300 BARRIER=15 STATE_RFILE=STATE.in
+PRINT ARG=d,bias.bias FILE=COLVAR STRIDE=50

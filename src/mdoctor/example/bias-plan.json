@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "method": "OPES_METAD",
+  "time_unit": "ps",
+  "interval": 0.5,
+  "window": [0, 2],
+  "energy_unit": "kJ/mol",
+  "terms": ["wall.bias", "sampling.bias"],
+  "total": "total",
+  "tolerance": 1e-8,
+  "coordinates": ["q"],
+  "kernel_grid": {"first": 1, "interval": 0.5},
+  "weights": {"term": "sampling.bias", "temperature_K": 300, "max_share": 0.5}
+}

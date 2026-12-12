@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "target": "Synthetic two-state returns and ranking",
+  "coordinate": "q",
+  "value_unit": "dimensionless",
+  "time_unit": "ps",
+  "estimator": "classical",
+  "interval": 1,
+  "period": null,
+  "states": {"A": [-2, -0.5], "B": [0.5, 2]},
+  "parents": ["test-1", "test-2"],
+  "development_parents": ["design"],
+  "reference": {
+    "field": "label",
+    "provenance": "Separate scripted class sequence for this exercise",
+    "independent": true,
+    "direction": "higher",
+    "min_per_class": 1,
+    "max_unassigned": 0.5,
+    "min_auc": 0.8
+  },
+  "variants": [{"A": [-2, -0.5], "B": [1.1, 2]}],
+  "dwells": [1, 2],
+  "strides": [2],
+  "blocks": 2
+}

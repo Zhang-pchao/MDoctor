@@ -1,0 +1,8 @@
+#! FIELDS time q wall.bias sampling.bias total
+#! SET energy_unit kJ/mol
+#! SET time_unit ps
+0 -1 0 0 0
+0.5 -1 0 0 0
+1 1 1 0 1
+1.5 0 0 20 20
+2 -1 0 0 0

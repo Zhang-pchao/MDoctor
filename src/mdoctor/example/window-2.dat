@@ -1,0 +1,7 @@
+#! FIELDS time q
+#! SET time_unit ps
+#! SET value_unit nm
+0 1.1
+1 1.9
+2 1.4
+3 2.2

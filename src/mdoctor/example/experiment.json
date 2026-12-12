@@ -1,0 +1,22 @@
+{
+  "hypothesis": "A shorter deposition interval increases committed A-to-B visits over equal exposure.",
+  "control": {"temperature_K": 300, "pace_steps": 100, "timestep_fs": 1},
+  "intervention": {"temperature_K": 300, "pace_steps": 50, "timestep_fs": 1},
+  "bias_history": "fresh",
+  "parents": [
+    {"id": "p1", "seeds": [101]},
+    {"id": "p2", "seeds": [102]},
+    {"id": "p3", "seeds": [103]},
+    {"id": "p4", "seeds": [104]},
+    {"id": "p5", "seeds": [105]},
+    {"id": "p6", "seeds": [106]}
+  ],
+  "steps_per_arm": 1000,
+  "max_total_steps": 12000,
+  "metric": {
+    "name": "committed_A_to_B_visits",
+    "unit": "count",
+    "direction": "increase",
+    "minimum_gain": 1
+  }
+}

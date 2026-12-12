@@ -1,0 +1,4 @@
+interface:
+  display_name: "MDoctor"
+  short_description: "Inspect MD runs and enhanced sampling evidence"
+  default_prompt: "Use $mdoctor to inspect this run and recommend one evidence-backed next check."

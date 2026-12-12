@@ -1,0 +1,6 @@
+#! FIELDS time d bias.bias
+0.000 0.30 0.0
+0.050 0.34 0.4
+#! FIELDS time d bias.bias
+0.050 0.39 0.0
+0.100 0.42 0.2

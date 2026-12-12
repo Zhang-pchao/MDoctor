@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "observable": "delta_f",
+  "target_ensemble": "Unrestrained canonical ensemble",
+  "coordinate": "q",
+  "time_unit": "ps",
+  "interval": 1,
+  "states": {"A": [-2, -0.5], "B": [0.5, 2]},
+  "blocks": 2,
+  "weights": {
+    "method": "OPES_METAD", "temperature_K": 300, "target_restraints": "none",
+    "terms_complete": true, "transient_excluded": true, "blocks": 2,
+    "quasi_static": true, "bias_column": "b.bias", "bias_sign": "added",
+    "energy_unit": "kJ/mol"
+  }
+}

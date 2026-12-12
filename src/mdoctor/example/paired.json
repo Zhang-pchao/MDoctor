@@ -1,0 +1,14 @@
+[
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p1", "seed": 101, "arm": "control", "steps": 1000, "value": 2},
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p1", "seed": 101, "arm": "intervention", "steps": 1000, "value": 4},
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p2", "seed": 102, "arm": "control", "steps": 1000, "value": 3},
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p2", "seed": 102, "arm": "intervention", "steps": 1000, "value": 6},
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p3", "seed": 103, "arm": "control", "steps": 1000, "value": 3},
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p3", "seed": 103, "arm": "intervention", "steps": 1000, "value": 5},
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p4", "seed": 104, "arm": "control", "steps": 1000, "value": 2},
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p4", "seed": 104, "arm": "intervention", "steps": 1000, "value": 6},
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p5", "seed": 105, "arm": "control", "steps": 1000, "value": 2},
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p5", "seed": 105, "arm": "intervention", "steps": 1000, "value": 5},
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p6", "seed": 106, "arm": "control", "steps": 1000, "value": 1},
+  {"plan_sha256": "95d8e2f528c2a06927ca386b29597ea584ebde94b40949a79039cc306baacb1d", "parent": "p6", "seed": 106, "arm": "intervention", "steps": 1000, "value": 5}
+]

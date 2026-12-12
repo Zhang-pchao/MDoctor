@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "coordinate": "q",
+  "value_unit": "nm",
+  "time_unit": "ps",
+  "interval": 1,
+  "period": null,
+  "range": [
+    0,
+    4
+  ],
+  "bins": 4,
+  "threshold": 0.3,
+  "windows": [
+    {
+      "id": "left",
+      "center": 0.5
+    },
+    {
+      "id": "middle",
+      "center": 1.5
+    },
+    {
+      "id": "right",
+      "center": 3.5
+    }
+  ]
+}

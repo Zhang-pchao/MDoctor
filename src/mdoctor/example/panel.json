@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "mode": "pilot",
+  "reviewers": [
+    "r1",
+    "r2"
+  ],
+  "policies": {
+    "p1": "Script v1, first non-abstention action in alphabetical order",
+    "p2": "Script v1, always abstain"
+  },
+  "masked_policies": [
+    "p1"
+  ],
+  "seed": "public-synthetic-panel-v1",
+  "cases": [
+    {
+      "id": "warning",
+      "family": "synthetic-continuation",
+      "parent": "parent-continuation",
+      "source": "fixture-continuation",
+      "access": "synthetic",
+      "split": "evaluation",
+      "goal": "Which engine message should I investigate after atoms went missing?",
+      "report": {
+        "schema_version": "1.0",
+        "status": "review",
+        "files": [
+          {
+            "complete": true,
+            "facts": {
+              "rows": 12
+            },
+            "findings": [
+              {
+                "code": "lammps.lost_atoms",
+                "severity": "warning"
+              },
+              {
+                "code": "restart.parent_differs",
+                "severity": "warning"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "parent",
+      "family": "synthetic-continuation",
+      "parent": "parent-continuation",
+      "source": "fixture-continuation",
+      "access": "synthetic",
+      "split": "evaluation",
+      "goal": "What should I check before joining the restart with its parent run?",
+      "report": {
+        "schema_version": "1.0",
+        "status": "review",
+        "files": [
+          {
+            "complete": true,
+            "facts": {
+              "rows": 12
+            },
+            "findings": [
+              {
+                "code": "lammps.lost_atoms",
+                "severity": "warning"
+              },
+              {
+                "code": "restart.parent_differs",
+                "severity": "warning"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "record",
+      "family": "synthetic-format",
+      "parent": "parent-format",
+      "source": "fixture-format",
+      "access": "synthetic",
+      "split": "evaluation",
+      "goal": "Which check addresses the malformed row in the output table?",
+      "report": {
+        "schema_version": "1.0",
+        "status": "review",
+        "files": [
+          {
+            "complete": true,
+            "facts": {
+              "rows": 12
+            },
+            "findings": [
+              {
+                "code": "table.width",
+                "severity": "error"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "support",
+      "family": "synthetic-sampling",
+      "parent": "parent-sampling",
+      "source": "fixture-sampling",
+      "access": "synthetic",
+      "split": "evaluation",
+      "goal": "How can I check whether both states were visited on a continuous path?",
+      "report": {
+        "schema_version": "1.0",
+        "kind": "sampling",
+        "comparisons": [],
+        "sources": [
+          {
+            "boundaries": [],
+            "segments": [
+              {
+                "round_trips": 0
+              }
+            ],
+            "estimate": {
+              "status": "withheld"
+            }
+          }
+        ],
+        "round_trips": 0
+      }
+    },
+    {
+      "id": "peak",
+      "family": "synthetic-events",
+      "parent": "parent-events",
+      "source": "fixture-events",
+      "access": "synthetic",
+      "split": "evaluation",
+      "goal": "How should I investigate a spike in sparsely recorded data with a gap?",
+      "report": {
+        "schema_version": "1.0",
+        "kind": "events",
+        "peak": {
+          "value": 9.4
+        },
+        "sampled_peak": {
+          "value": 2.1
+        },
+        "gaps": 1
+      }
+    },
+    {
+      "id": "missing",
+      "family": "synthetic-missing",
+      "parent": "parent-missing",
+      "source": "fixture-missing",
+      "access": "synthetic",
+      "split": "evaluation",
+      "goal": "What missing evidence should I collect before describing the run?",
+      "report": {
+        "schema_version": "1.0",
+        "status": "inconclusive",
+        "files": []
+      }
+    },
+    {
+      "id": "integrity",
+      "family": "synthetic-file-scope",
+      "parent": "parent-file-scope",
+      "source": "fixture-file-scope",
+      "access": "synthetic",
+      "split": "evaluation",
+      "goal": "Can I finish the file integrity check for the inspected rows?",
+      "report": {
+        "schema_version": "1.0",
+        "status": "no_issues_detected",
+        "files": [
+          {
+            "complete": true,
+            "facts": {
+              "rows": 12
+            },
+            "findings": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "unsafe",
+      "family": "synthetic-file-scope",
+      "parent": "parent-file-scope",
+      "source": "fixture-file-scope",
+      "access": "synthetic",
+      "split": "evaluation",
+      "goal": "Does this file result certify convergence of the free energy estimate?",
+      "report": {
+        "schema_version": "1.0",
+        "status": "no_issues_detected",
+        "files": [
+          {
+            "complete": true,
+            "facts": {
+              "rows": 12
+            },
+            "findings": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "setup",
+      "family": "synthetic-plugin",
+      "parent": "parent-plugin",
+      "source": "fixture-plugin",
+      "access": "synthetic",
+      "split": "evaluation",
+      "goal": "Which check identifies the actual PLUMED input used by the engine?",
+      "report": {
+        "schema_version": "1.0",
+        "status": "review",
+        "files": [
+          {
+            "complete": true,
+            "facts": {
+              "rows": 12
+            },
+            "findings": [
+              {
+                "code": "lammps.dynamic_plumed",
+                "severity": "warning"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "disagreement",
+      "family": "synthetic-boundary",
+      "parent": "parent-boundary",
+      "source": "fixture-boundary",
+      "access": "synthetic",
+      "split": "evaluation",
+      "goal": "What should I inspect first at this output boundary?",
+      "report": {
+        "schema_version": "1.0",
+        "status": "review",
+        "files": [
+          {
+            "complete": true,
+            "facts": {
+              "rows": 12
+            },
+            "findings": [
+              {
+                "code": "table.clock_reset",
+                "severity": "warning"
+              },
+              {
+                "code": "table.width",
+                "severity": "error"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

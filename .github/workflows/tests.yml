@@ -1,0 +1,61 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Build the wheel from the source distribution
+        run: |
+          python -m pip install build
+          python -m build
+          python -m pip install pytest dist/*.whl
+          tar -xzf dist/*.tar.gz --directory dist
+      - name: Test the installed wheel with the distributed tests
+        run: |
+          cd dist/mdoctor-*/
+          test -f docs/README.md
+          test -f LICENSE
+          python -m pytest -q
+          mdoctor demo --format html > demo.html
+          mdoctor assess --example --format json | mdoctor advise -
+      - run: |
+          example=src/mdoctor/example
+          mdoctor start "$example"
+          mdoctor diagnose "$example" --table cv.dat --format json | mdoctor advise -
+          mdoctor bias "$example/bias-plan.json" "$example/bias-table.dat" --kernels "$example/bias-kernels.dat" --format json | mdoctor advise -
+          python tests/diagnostic_drill.py drill
+          mdoctor watch "$example/cv.dat" --field q --interval 1 --rows 6 --a -2 -0.5 --b 0.5 2 --reference label --format json | mdoctor advise -
+          python tests/sensitivity_replay.py > sensitivity.json
+          mdoctor assess --example --format json | mdoctor advise -
+          mdoctor track "$example/window-plan.json" "$example/cv.dat" --rows 8 --format json | mdoctor advise -
+          python tests/diagnostic_study.py rehearsal
+          mdoctor assignment rehearsal/plan.json p13 rehearsal/table1.dat
+          python tests/assess_replay.py > assess-replay.json
+          python tests/prospective_pilot.py prospective-pilot
+          mdoctor prospective prospective-pilot/plan.json --results prospective-pilot/results.json
+          mdoctor skill --path
+          mdoctor dependence "$example/trace.dat" --field q --interval 1
+          mdoctor overlap "$example/windows.json" "$example"/window-*.dat
+          python tests/panel_pilot.py pilot
+          mdoctor compare "$example/panel.json" --votes pilot/r1.json pilot/r2.json --response pilot/p1.json --response pilot/p2.json
+      - if: matrix.python-version == '3.12'
+        run: |
+          python -m pip install 'mcp>=1.30,<2'
+          python tests/mcp_roundtrip.py
+      - run: mdoctor demo --format json | python -m json.tool > /dev/null
+      - run: mdoctor walkthrough --format json | python -m json.tool > /dev/null
+      - run: mdoctor calibrate --format json | python -c "import json,sys; assert json.load(sys.stdin)['status']=='passed'"
+      - run: mdoctor review src/mdoctor/example --format json | python -m json.tool > /dev/null

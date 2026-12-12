@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "target": "Synthetic recent coordinate returns",
+  "coordinate": "q",
+  "value_unit": "dimensionless",
+  "time_unit": "ps",
+  "estimator": "classical",
+  "interval": 1,
+  "period": null,
+  "states": {"A": [-2, -0.5], "B": [0.5, 2]},
+  "parents": ["example"],
+  "development_parents": [],
+  "dwells": [1, 2],
+  "strides": [2],
+  "phase_mode": "all"
+}
